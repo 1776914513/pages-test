@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d18">
+<meta name="description" content="个人主页 - GitHub Pages 访问测试样例">
+<title>你的名字 · 个人主页</title>
+<style>
+:root{--bg:#0a0d18;--text:#e9ecf7;--muted:#8d95aa;--accent:#7c5cff;--accent2:#22d3ee;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.035);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(124,92,255,.35)}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:99}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;width:46vw;height:46vw;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 22s ease-in-out infinite alternate}
+.blob.a{background:#4f2bd9;top:-18vw;right:-10vw}
+.blob.b{background:#0e7490;bottom:-20vw;left:-12vw;animation-delay:-11s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,4vw,0) scale(1.12)}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:96px 24px 72px;overflow:hidden}
+.hero-inner{width:100%;max-width:980px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent2);margin:0 0 18px}
+h1{font-size:clamp(44px,9vw,92px);line-height:1.05;letter-spacing:-.03em;margin:0 0 20px;background:linear-gradient(120deg,#fff 20%,#b9a8ff 55%,#7ce7f5 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:clamp(18px,2.4vw,24px);color:#c9cfe2;margin:0 0 14px;max-width:36ch}
+.meta{color:var(--muted);font-size:15px;margin:0 0 40px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid transparent;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.btn.primary{background:linear-gradient(120deg,var(--accent),#5b8cff);color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.35)}
+.btn.ghost{border-color:var(--line);color:#c9cfe2}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--muted);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.6}50%{transform:translate(-50%,6px);opacity:1}}
+.hero-inner>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-inner>*:nth-child(2){animation-delay:.08s}
+.hero-inner>*:nth-child(3){animation-delay:.16s}
+.hero-inner>*:nth-child(4){animation-delay:.24s}
+.hero-inner>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+section{max-width:980px;margin:0 auto;padding:110px 24px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:42px}
+.section-head h2{font-size:clamp(26px,4vw,38px);margin:0;letter-spacing:-.02em}
+.section-head span{font-size:13px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{position:relative;background:linear-gradient(180deg,var(--card),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:transform .35s ease,border-color .35s ease,background .35s ease}
+.card:hover{transform:translateY(-5px);border-color:rgba(124,92,255,.55);background:linear-gradient(180deg,rgba(124,92,255,.09),rgba(255,255,255,.01))}
+.card .num{font-size:12px;letter-spacing:.22em;color:var(--accent2);font-weight:600}
+.card h3{margin:14px 0 10px;font-size:20px;letter-spacing:-.01em}
+.card p{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+.tag{display:inline-block;padding:3px 11px;font-size:12px;color:#a8b0c6;border:1px solid var(--line);border-radius:999px}
+.about{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:start}
+.about p{color:#b9c0d4;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:34px 24px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:#b9a8ff}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.08s}
+.reveal:nth-child(3){transition-delay:.16s}
+.reveal:nth-child(4){transition-delay:.24s}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:32px}section{padding:84px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="bg" aria-hidden="true"><span class="blob a"></span><span class="blob b"></span></div>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Hello, 你好</p>
+    <h1>你的名字</h1>
+    <p class="tagline">写代码，也做点好看的网页。<br>关注前端、动效与用户体验。</p>
+    <p class="meta">前端开发 · 城市 · 开放合作</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">查看项目经历</a>
+      <a class="btn ghost" href="#about">关于我</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+<main>
+  <section id="projects">
+    <div class="section-head"><span>01</span><h2>项目经历</h2></div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="num">01</div>
+        <h3>项目名称一</h3>
+        <p>一句话讲清楚：解决了什么问题、你做了什么、结果如何。控制在两行以内。</p>
+        <span class="tag">Vue · TypeScript</span>
+      </article>
+      <article class="card reveal">
+        <div class="num">02</div>
+        <h3>项目名称二</h3>
+        <p>突出可量化的结果：性能提升、用户增长、上线周期，比堆技术名词更有说服力。</p>
+        <span class="tag">D3 · WebGL</span>
+      </article>
+      <article class="card reveal">
+        <div class="num">03</div>
+        <h3>项目名称三</h3>
+        <p>也可以放个人项目或开源作品，附上仓库链接，让人点进去能看到代码。</p>
+        <span class="tag">React Native</span>
+      </article>
+    </div>
+  </section>
+  <section id="about">
+    <div class="section-head"><span>02</span><h2>关于我</h2></div>
+    <div class="about">
+      <div>
+        <p>这里写两三句自我介绍：你的方向、擅长什么、在找什么样的机会。把「你的名字」和各段占位文字替换成自己的内容即可。</p>
+        <p>这一页是单文件、无外部依赖的静态页，也正是放在 GitHub Pages 上的样子。滚动时卡片会依次入场，顶部有阅读进度条。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3+</b><span>年经验</span></div>
+        <div class="stat"><b>10+</b><span>项目</span></div>
+        <div class="stat"><b>2</b><span>开源仓库</span></div>
+        <div class="stat"><b>∞</b><span>咖啡</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 你的名字 · 本页为 GitHub Pages 访问测试样例，内容为占位符</footer>
+<script>
+const reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  reveals.forEach((el) => io.observe(el));
+} else {
+  reveals.forEach((el) => el.classList.add("in"));
+}
+const bar = document.getElementById("progress");
+const onScroll = () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+};
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>
